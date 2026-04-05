@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>速読英単語必修編（８訂版）頻出単語練習クイズ③</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-badge">Sokutan Quiz 03</div>
+      <h1>速読英単語必修編（８訂版）頻出単語練習クイズ③</h1>
+      <p class="hero-sub">指定した頻度ランクの範囲を、順番通りまたはランダムで4択練習できます。正誤判定のあとに例文と和訳を確認できます。</p>
+    </header>
+
+    <main class="app-card">
+      <section id="setup-screen" class="screen active">
+        <div class="section-heading">
+          <h2>練習範囲を設定</h2>
+          <p>このサイトでは、見出し語頻度ランク <strong>1553〜1903</strong> を扱います。</p>
+        </div>
+
+        <div class="setup-grid">
+          <label class="input-card">
+            <span>開始番号</span>
+            <input type="number" id="start-rank" min="1553" max="1903" value="1553" />
+          </label>
+
+          <label class="input-card">
+            <span>終了番号</span>
+            <input type="number" id="end-rank" min="1553" max="1903" value="1903" />
+          </label>
+        </div>
+
+        <div class="mode-block">
+          <span class="mode-label">出題順</span>
+          <div class="segmented" role="radiogroup" aria-label="出題順">
+            <button type="button" id="mode-sequential" class="seg-btn selected" data-mode="sequential">順番通り</button>
+            <button type="button" id="mode-random" class="seg-btn" data-mode="random">ランダム</button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <strong>使い方</strong>
+          <p>番号を入れて「クイズを始める」を押してください。単語の🔊ボタンで発音を聞けます。</p>
+        </div>
+
+        <div class="notice notice-soft">
+          <strong>利用上の案内</strong>
+          <p>本教材は授業内利用を目的とした補助教材です。市販教材を参考にしていますが、例文・表現は独自に作成した練習用データに置き換えています。</p>
+        </div>
+
+        <div class="setup-actions">
+          <button type="button" id="start-btn" class="primary-btn">クイズを始める</button>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen">
+        <div class="quiz-topbar">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="progress-text">1 / 1</span>
+              <span id="range-text">1-500</span>
+            </div>
+            <div class="progress-bar">
+              <div id="progress-fill"></div>
+            </div>
+          </div>
+          <div class="mini-pill" id="mode-indicator">順番通り</div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-kicker">次の英単語の正しい意味を選択してください。</div>
+          <div class="word-row">
+            <div>
+              <div class="word-label">WORD</div>
+              <div id="word-text" class="word-text">history</div>
+            </div>
+            <button type="button" id="speak-btn" class="audio-btn" aria-label="単語を読み上げる">🔊 音声</button>
+          </div>
+        </div>
+
+        <div id="choices" class="choices"></div>
+
+        <div id="feedback" class="feedback hidden"></div>
+
+        <div class="nav-actions">
+          <button type="button" id="prev-btn" class="sub-btn">前へ</button>
+          <button type="button" id="next-btn" class="primary-btn">次へ</button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen">
+        <div class="result-card">
+          <div class="result-badge">Complete</div>
+          <h2>この範囲の練習が終わりました</h2>
+          <p id="result-summary" class="result-summary"></p>
+
+          <div class="result-actions">
+            <button type="button" id="retry-btn" class="primary-btn">同じ条件でもう一度</button>
+            <button type="button" id="back-btn" class="sub-btn">範囲を選び直す</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>本教材は授業内利用を目的とした補助教材です。</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
